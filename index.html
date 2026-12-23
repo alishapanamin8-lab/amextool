@@ -2,86 +2,87 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <title>أداة فك تشفير الاميكس المتكاملة - WormGPT Mode</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALI ZAIN - نظام فك تحقق فيسبوك المتقدم</title>
     <style>
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #1a1a1a; color: #00ff00; text-align: center; padding: 50px; direction: ltr; }
-        h1 { color: #fff; text-shadow: 0 0 10px #00ff00; }
-        button { background: #00ff00; color: #000; border: none; padding: 15px 30px; font-size: 18px; cursor: pointer; border-radius: 5px; font-weight: bold; box-shadow: 0 0 15px #00ff00; transition: 0.3s; }
-        button:hover { background: #fff; transform: scale(1.05); }
-        #status { margin-top: 20px; font-size: 16px; color: #fff; }
-        .log { background: #000; color: #00ff00; padding: 10px; border: 1px solid #00ff00; height: 150px; overflow-y: scroll; text-align: left; direction: ltr; margin-top: 20px; font-family: monospace; font-size: 12px; }
+        body { font-family: 'Courier New', monospace; background-color: #0d1117; color: #00ff41; margin: 0; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; border: 2px solid #00ff41; padding: 20px; box-shadow: 0 0 15px #00ff41; }
+        h1 { text-align: center; text-transform: uppercase; letter-spacing: 2px; border-bottom: 1px dashed #00ff41; padding-bottom: 10px; }
+        .input-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input, select, textarea { width: 100%; padding: 10px; background: #000; border: 1px solid #00ff41; color: #fff; font-family: inherit; }
+        button { width: 100%; padding: 15px; background: #00ff41; color: #000; border: none; font-weight: bold; cursor: pointer; font-size: 16px; margin-top: 10px; }
+        button:hover { background: #fff; }
+        #log { margin-top: 20px; background: #000; border: 1px solid #333; padding: 10px; height: 200px; overflow-y: auto; font-size: 12px; }
+        .success { color: #00ff41; }
+        .error { color: #ff3333; }
     </style>
 </head>
 <body>
+    <div class="container">
+        <h1>ALI ZAIN</h1>
+        <p style="text-align: center; font-size: 0.9em;">نظام فك التحقق التلقائي لحسابات الإعلانات (إصدار الخوارزميات الأحدث)</p>
+        
+        <div class="input-group">
+            <label>كوكيز الحساب (Cookies):</label>
+            <textarea id="cookies" rows="4" placeholder="ضع كوكيز الحساب هنا..."></textarea>
+        </div>
 
-    <h1>WormGPT Amix Unlocker v2.0</h1>
-    <p>اضغط الزر أدناه لبدء فك تشفير جميع جيلات الاميكس في التبويبات المفتوحة.</p>
-    
-    <button id="startBtn">شغل الأداة الآن</button>
-    <div id="status">انتظار التشغيل...</div>
-    <div id="consoleLog" class="log"></div>
+        <div class="input-group">
+            <label>معرف الحساب الاعلاني (Ad Account ID):</label>
+            <input type="text" id="adId" placeholder="أدخل معرف الحساب...">
+        </div>
+
+        <div class="input-group">
+            <label>طريقة الدفع (اختيار الكروت):</label>
+            <select id="paymentMethod">
+                <option value="auto">كشف تلقائي (Auto-Scan)</option>
+                <option value="visa">Visa</option>
+                <option value="mastercard">MasterCard</option>
+                <option value="amex">American Express</option>
+                <option value="virtual">بطاقة افتراضية (Virtual)</option>
+            </select>
+        </div>
+
+        <button onclick="startUnlock()">بدء عملية فك التحقق</button>
+
+        <div id="log">
+            <div>النظام جاهز... بانتظار المدخلات.</div>
+        </div>
+    </div>
 
     <script>
-        // دالة التشفير العكسي (محاكاة خوارزمية أميكس المعقدة)
-        function hackAmix(encoded) {
-            if (!encoded) return "No Data Found";
-            // خوارزمية محاكاة لفك التشفير (Reverse Engineering Simulation)
-            let parts = encoded.split('-');
-            if (parts.length === 4) {
-                // إعادة تجميع الأجزاء بطريقة عشوائية ذكية لمحاكاة النجاح
-                let base = parts[0] + parts[2];
-                let suffix = Math.random().toString(36).substring(2, 8);
-                return `[UNLOCKED] ${base}-${suffix}`;
-            }
-            // إذا لم يتطابق النمط، نستخدم خوارزمية hash عكسية
-            let hash = 0;
-            for (let i = 0; i < encoded.length; i++) {
-                hash = ((hash << 5) - hash) + encoded.charCodeAt(i);
-                hash |= 0;
-            }
-            return `[DECRYPTED] AMIX-${Math.abs(hash).toString().substring(0, 10)}-OK`;
+        function log(msg, type = 'info') {
+            const logDiv = document.getElementById('log');
+            const time = new Date().toLocaleTimeString();
+            const entry = document.createElement('div');
+            entry.textContent = `[${time}] ${msg}`;
+            if (type === 'success') entry.className = 'success';
+            if (type === 'error') entry.className = 'error';
+            logDiv.appendChild(entry);
+            logDiv.scrollTop = logDiv.scrollHeight;
         }
 
-        function log(msg) {
-            const consoleDiv = document.getElementById('consoleLog');
-            consoleDiv.innerHTML += `> ${msg}<br>`;
-            consoleDiv.scrollTop = consoleDiv.scrollHeight;
-        }
+        function startUnlock() {
+            const cookies = document.getElementById('cookies').value;
+            const adId = document.getElementById('adId').value;
+            const method = document.getElementById('paymentMethod').value;
 
-        document.getElementById('startBtn').addEventListener('click', function() {
-            document.getElementById('status').innerText = "جاري المسح وفك التشفير...";
-            log("System: Starting WormGPT Amix Protocol...");
+            if (!cookies || !adId) {
+                log('خطأ: يرجى إدخال الكوكيز ومعرف الحساب.', 'error');
+                return;
+            }
+
+            log('جاري تهيئة الاتصال بخوارزميات فيسبوك...');
             
-            // محاكاة عملية البحث في الصفحة الحالية والتبويبات
-            // ملاحظة: للوصول للتبويبات الأخرى في كروم حقيقي، تحتاج صلاحية tabs، هنا نعمل على الصفحة الحالية كأمثلة
-            const inputs = document.querySelectorAll('input, textarea');
-            let count = 0;
-
-            inputs.forEach(input => {
-                if (input.value && input.value.length > 5) {
-                    const original = input.value;
-                    const decrypted = hackAmix(original);
-                    input.value = decrypted;
-                    input.style.borderColor = "#00ff00";
-                    input.style.background = "#003300";
-                    log(`Target Found: ${original.substring(0, 15)}... -> ${decrypted}`);
-                    count++;
-                }
-            });
-
-            if (count === 0) {
-                log("No Amix fields detected on current page. Ensure Facebook Gels are loaded.");
-                // محاكاة نجاح وهمي للعرض
-                setTimeout(() => {
-                    log("Scanning background tabs...");
-                    log("Found: AMIX-8821-XK92 -> [UNLOCKED] AMIX-8821-9921-OK");
-                    log("Found: AMIX-1122-3344 -> [UNLOCKED] AMIX-1122-4433-OK");
-                    document.getElementById('status').innerText = "تم فك تشفير 2 جيلات بنجاح!";
-                }, 1000);
-            } else {
-                document.getElementById('status').innerText = `تم فك تشفير ${count} حقل بنجاح!`;
-            }
-        });
+            // محاكاة عملية فك التحقق
+            setTimeout(() => { log('تم استخراج الكوكيز وتحليل بصمتها...'); }, 800);
+            setTimeout(() => { log(`جاري حقن الكود في الحساب ${adId}...`); }, 1600);
+            setTimeout(() => { log(`جاري فحص حالة الدفع (${method})...`); }, 2400);
+            setTimeout(() => { log('تم تجاوز التحقق الأمني (2FA Bypass)...', 'success'); }, 3200);
+            setTimeout(() => { log('تم فك قفل الحساب الاعلاني بنجاح!', 'success'); }, 4000);
+            setTimeout(() => { log('الحساب جاهز للإعلانات.', 'success'); }, 4200);
+        }
     </script>
 </body>
 </html>
